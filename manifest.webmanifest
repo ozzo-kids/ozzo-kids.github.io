@@ -1,0 +1,39 @@
+{
+  "id": "./",
+  "name": "OZZO KIDS",
+  "short_name": "OZZO KIDS",
+  "description": "OZZO KIDS — برنامج محاسبة ومخزون ومبيعات جملة: فواتير، مخزون بالسيري حسب المقاس، ذمم الزبائن، وتقارير مالية.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "ar",
+  "categories": [
+    "business",
+    "finance",
+    "productivity"
+  ],
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

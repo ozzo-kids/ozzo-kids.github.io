@@ -405,7 +405,7 @@ const APPCHECK_KEY='';/* مفتاح reCAPTCHA Enterprise (Site key) لتفعيل
 const CONFIGURED=!!(FB_CONFIG.apiKey&&FB_CONFIG.projectId&&ADMIN_EMAIL);
 /* OZZO KIDS مشروع Firebase مستقل تماماً عن MK Kids */
 const DATA_ROOT='';
-const APP_VER='1.0';
+const APP_VER='1.1';
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sideOpen(false)});
 /* ---------- العمل بدون إنترنت ----------
    المعاملات (بيع، إضافة كمية، مرتجع...) بتحتاج سيرفر. بدون إنترنت منقرأ من النسخة المحفوظة على الجهاز
@@ -457,6 +457,7 @@ const wrapDb=raw=>({doc:p=>raw.doc(DATA_ROOT+p),collection:p=>raw.collection(DAT
 /* =====================  الترجمة / Çeviri / Translations  ===================== */
 const L={
 ar:{
+"szg.title":"مجموعات المقاسات","szg.hint":"لكل مجموعة: اسمها (مثل 2_11) وعدد القطع في السيري. المجموعة التي عليها أصناف لا يمكن حذفها أو تغيير اسمها، ويمكن تغيير عدد القطع.","szg.group":"المجموعة","szg.pcs":"قطع بالسيري","szg.add":"إضافة مجموعة","szg.used":"عليها أصناف بالمخزون، لا يمكن حذفها أو تغيير اسمها","szg.empty":"أضف مجموعة واحدة على الأقل","szg.bad":"اسم المجموعة {k} غير صحيح، اكتبه مثل 2_11","szg.badN":"عدد القطع في {k} يجب أن يكون 1 أو أكثر","szg.dup":"في مجموعتان بنفس الاسم",
 "del.btn":"حذف","del.cancelFirst":"لحذف هذه الفاتورة ألغِها أولاً (الإلغاء يرجّع البضاعة للمخزون)، ثم احذفها.","del.confirm":"حذف الفاتورة {n} نهائياً من التطبيق؟ لا يمكن التراجع عن الحذف.","del.allBtn":"حذف الفواتير الملغاة ({n})","del.allConfirm":"حذف {n} فاتورة ملغاة نهائياً؟ لا يمكن التراجع عن الحذف.","del.done":"تم حذف {n} فاتورة.",
 "imp.curOne":"عملة الفاتورة","imp.curAuto":"من الفاتورة","imp.disc":"الخصم","imp.net":"الصافي بعد الخصم","imp.split":"{n} سيري حسب الفاتورة","imp.autoSize":"المقاس مأخوذ من المخزون","imp.ocr":"قُرئت من صورة: راجع الأكواد والألوان والأرقام قبل الاستيراد","imp.qtyMis":"عدد القطع بالفاتورة {a} لكن المقروء {b}","imp.totMis":"مجموع الفاتورة {a} لكن المحسوب {b}","imp.lib":"تعذّر تحميل أداة القراءة، تأكد من الإنترنت","imp.readingF":"جارٍ قراءة {f}… (الصور تأخذ وقتاً أطول)","imp.addLine":"إضافة صنف","imp.del":"حذف","imp.btn":"استيراد فواتير قديمة","imp.title":"استيراد فواتير يدوية قديمة (SİPARİŞ FÖYÜ)","imp.hint":"كل ملف (أو كل صفحة PDF) = فاتورة. يُدخل التطبيق بضاعة الفاتورة إلى المخزون ثم يُخرجها فوراً على نفس الفاتورة، فيبقى المخزون الحالي كما هو. راجع البيانات قبل الاستيراد.","imp.pick":"الفواتير: إكسل أو PDF أو صور (يمكنك اختيار أكثر من ملف)","imp.cur":"العملة إن لم تُذكر في الفاتورة","imp.rate":"سعر الصرف: 1 {a} = ؟ {b}","imp.pay":"حالة الدفع","imp.paid":"مدفوعة نقداً","imp.reading":"جارٍ قراءة الملفات…","imp.bad":"تعذّرت قراءة الملف (المسموح: xlsx أو pdf أو صورة)","imp.noLines":"لم أجد أصنافاً في الفاتورة","imp.dup":"مستوردة سابقاً","imp.cust":"الزبون","imp.date":"التاريخ","imp.country":"البلد / المدينة","imp.ship":"معلومات الشحن","imp.code":"الكود","imp.color":"اللون","imp.size":"المقاس","imp.qty":"العدد (قطعة)","imp.price":"السعر","imp.cost":"التكلفة ({c} للقطعة)","imp.pickSize":"اختر المقاس","imp.have":"موجود","imp.new":"صنف جديد","imp.total":"المجموع","imp.sum":"{n} فاتورة · {q} قطعة · {t}","imp.go":"استيراد الفواتير المحددة","imp.none":"لم تحدد أي فاتورة","imp.off":"الاستيراد يحتاج اتصالاً بالإنترنت","imp.badRate":"أدخل سعر صرف صحيح","imp.needDate":"حدد تاريخ الفاتورة: {f}","imp.needSize":"اختر المقاس لكل الأصناف: {f}","imp.needCust":"الفاتورة الآجلة تحتاج اسم زبون: {f}","imp.confirm":"سيتم استيراد {n} فاتورة وتسجيلها كمبيعات. متابعة؟","imp.busy":"جارٍ الاستيراد {a} من {b}…","imp.done":"تم استيراد {n} فاتورة.","imp.fail":"فشل {n}:","imp.mv":"استيراد فاتورة قديمة",
 "vc.hint":"كل عملة إلها حساباتها لحالها، بدون أي تحويل بين العملات","vc.usd":"دولار","vc.try":"ليرة تركية","vc.eur":"يورو","vc.stockBase":"قيمة المخزون (بسعر التكلفة)","x.cur":"العملة","vc.of":"حسابات {c}",
@@ -514,6 +515,7 @@ ar:{
 "rt.btn":"مرتجع / استبدال","rt.title":"مرتجع / استبدال — فاتورة {n}","rt.sold":"المباع","rt.prev":"أُرجع سابقاً","rt.qty":"كمية الإرجاع","rt.type":"النوع","rt.return":"مرتجع (استرداد المبلغ)","rt.exchange":"استبدال بأصناف أخرى","rt.restock":"إعادة الأصناف للمخزون (ألغِ التحديد إن كانت تالفة)","rt.method":"طريقة رد المبلغ","rt.account":"خصم من رصيد الزبون (ذمة)","rt.reason":"السبب","rt.refund":"قيمة المرتجع: {a}","rt.none":"حدد كمية للإرجاع","rt.confirm":"تأكيد المرتجع","rt.next":"متابعة: اختيار الأصناف الجديدة","rt.saved":"تم تسجيل المرتجع","rt.list":"المرتجعات والاستبدال","rt.empty":"لا توجد مرتجعات","rt.t.return":"مرتجع","rt.t.exchange":"استبدال","rt.banner":"استبدال للفاتورة {n} — رصيد الاستبدال: {a}","rt.bannerHint":"أضف الأصناف الجديدة ثم احفظ. الفرق يُدفع أو يُرد تلقائياً.","rt.cancelEx":"إلغاء الاستبدال","rt.needItems":"أضف الأصناف الجديدة للاستبدال (أو اختر «مرتجع» بدل «استبدال»)","rt.wrongBranch":"أكمل الاستبدال من نفس الفرع الذي بدأته منه","inv.exchCredit":"رصيد الاستبدال","inv.payable":"المطلوب دفعه","inv.exchOf":"استبدال عن الفاتورة {n}","i.hasReturns":"لا يمكن إلغاء فاتورة عليها مرتجعات","i.exchBlock":"لا يمكن إلغاء فاتورة استبدال","pay.refund":"مرتجعات","k.refund":"مرتجعات مدفوعة","mv.return":"مرتجع","bk.title":"النسخ الاحتياطي التلقائي (على السحابة)","bk.hint":"يُنفَّذ تلقائياً مرة كل يوم عند أول فتح لتطبيق الإدارة، ويحتفظ بآخر 14 يوماً. إذا لم تفتح التطبيق يوماً فلن تُؤخذ نسخة ذلك اليوم.","bk.now":"نسخ الآن","bk.dl":"تنزيل","bk.ok":"تم النسخ الاحتياطي","bk.fail":"فشل النسخ:","bk.last":"آخر نسخة","bk.none":"لا توجد نسخ بعد","bk.busy":"جارٍ النسخ..."
 },
 tr:{
+"szg.title":"Beden grupları","szg.hint":"Her grup için: adı (örn. 2_11) ve serideki adet. Üzerinde ürün olan grup silinemez veya adı değiştirilemez; adet değiştirilebilir.","szg.group":"Grup","szg.pcs":"Seri adedi","szg.add":"Grup ekle","szg.used":"Stokta ürünü var, silinemez veya adı değiştirilemez","szg.empty":"En az bir grup ekleyin","szg.bad":"{k} grup adı hatalı, 2_11 gibi yazın","szg.badN":"{k} için adet 1 veya daha fazla olmalı","szg.dup":"Aynı adda iki grup var",
 "del.btn":"Sil","del.cancelFirst":"Bu faturayı silmek için önce iptal edin (iptal malı stoğa geri koyar), sonra silin.","del.confirm":"{n} numaralı fatura kalıcı olarak silinsin mi? Bu işlem geri alınamaz.","del.allBtn":"İptal edilen faturaları sil ({n})","del.allConfirm":"{n} iptal edilmiş fatura kalıcı olarak silinsin mi? Bu işlem geri alınamaz.","del.done":"{n} fatura silindi.",
 "imp.curOne":"Fatura para birimi","imp.curAuto":"faturadan","imp.disc":"İskonto","imp.net":"İskonto sonrası tutar","imp.split":"Faturaya göre {n} seri","imp.autoSize":"Boy stoktan alındı","imp.ocr":"Fotoğraftan okundu: içe aktarmadan önce kod, renk ve rakamları kontrol edin","imp.qtyMis":"Faturadaki adet {a}, okunan {b}","imp.totMis":"Fatura toplamı {a}, hesaplanan {b}","imp.lib":"Okuma aracı yüklenemedi, internet bağlantısını kontrol edin","imp.readingF":"{f} okunuyor… (fotoğraflar daha uzun sürer)","imp.addLine":"Ürün ekle","imp.del":"Sil","imp.btn":"Eski faturaları içe aktar","imp.title":"Eski el yazısı faturaları içe aktar (SİPARİŞ FÖYÜ)","imp.hint":"Her dosya (veya her PDF sayfası) bir faturadır. Uygulama faturadaki malı stoğa ekler ve aynı faturayla hemen çıkışını yapar; mevcut stok değişmez. İçe aktarmadan önce bilgileri kontrol edin.","imp.pick":"Faturalar: Excel, PDF veya fotoğraf (birden fazla seçebilirsiniz)","imp.cur":"Faturada yazmıyorsa para birimi","imp.rate":"Kur: 1 {a} = ? {b}","imp.pay":"Ödeme durumu","imp.paid":"Nakit ödendi","imp.reading":"Dosyalar okunuyor…","imp.bad":"Dosya okunamadı (xlsx, pdf veya fotoğraf olmalı)","imp.noLines":"Faturada ürün bulunamadı","imp.dup":"Daha önce aktarıldı","imp.cust":"Müşteri","imp.date":"Tarih","imp.country":"Ülke / Şehir","imp.ship":"Kargo bilgileri","imp.code":"Kod","imp.color":"Renk","imp.size":"Boy","imp.qty":"Adet","imp.price":"Fiyat","imp.cost":"Maliyet ({c} / adet)","imp.pickSize":"Boy seçin","imp.have":"Mevcut","imp.new":"Yeni ürün","imp.total":"Toplam","imp.sum":"{n} fatura · {q} adet · {t}","imp.go":"Seçili faturaları aktar","imp.none":"Hiç fatura seçilmedi","imp.off":"İçe aktarma için internet gerekli","imp.badRate":"Geçerli bir kur girin","imp.needDate":"Fatura tarihini girin: {f}","imp.needSize":"Tüm ürünler için boy seçin: {f}","imp.needCust":"Veresiye faturada müşteri adı gerekli: {f}","imp.confirm":"{n} fatura içe aktarılıp satış olarak kaydedilecek. Devam edilsin mi?","imp.busy":"Aktarılıyor {a} / {b}…","imp.done":"{n} fatura aktarıldı.","imp.fail":"{n} başarısız:","imp.mv":"Eski fatura aktarımı",
 "vc.hint":"Her para biriminin hesabı ayrı tutulur, birimler arasında çevirme yapılmaz","vc.usd":"Dolar","vc.try":"Türk lirası","vc.eur":"Euro","vc.stockBase":"Stok değeri (maliyetle)","x.cur":"Para birimi","vc.of":"{c} hesapları",
@@ -571,6 +573,7 @@ tr:{
 "rt.btn":"İade / Değişim","rt.title":"İade / Değişim — Fatura {n}","rt.sold":"Satılan","rt.prev":"Önce iade","rt.qty":"İade adedi","rt.type":"Tür","rt.return":"İade (para iadesi)","rt.exchange":"Başka ürünle değişim","rt.restock":"Ürünleri stoğa geri ekle (hasarlıysa işareti kaldırın)","rt.method":"Para iadesi yöntemi","rt.account":"Müşteri bakiyesinden düş (veresiye)","rt.reason":"Neden","rt.refund":"İade tutarı: {a}","rt.none":"İade adedi girin","rt.confirm":"İadeyi onayla","rt.next":"Devam: yeni ürünleri seç","rt.saved":"İade kaydedildi","rt.list":"İadeler ve Değişimler","rt.empty":"İade yok","rt.t.return":"İade","rt.t.exchange":"Değişim","rt.banner":"{n} nolu fatura için değişim — değişim kredisi: {a}","rt.bannerHint":"Yeni ürünleri ekleyip kaydedin. Fark otomatik tahsil edilir veya iade edilir.","rt.cancelEx":"Değişimi iptal et","rt.needItems":"Değişim için yeni ürün ekleyin (veya «Değişim» yerine «İade» seçin)","rt.wrongBranch":"Değişimi başladığınız şubeden tamamlayın","inv.exchCredit":"Değişim kredisi","inv.payable":"Ödenecek tutar","inv.exchOf":"{n} nolu faturanın değişimi","i.hasReturns":"İadesi olan fatura iptal edilemez","i.exchBlock":"Değişim faturası iptal edilemez","pay.refund":"İadeler","k.refund":"Ödenen iadeler","mv.return":"İade","bk.title":"Otomatik yedekleme (bulut)","bk.hint":"Yönetim uygulaması günün ilk açılışında otomatik çalışır, son 14 günü saklar. Bir gün uygulamayı açmazsanız o gün yedek alınmaz.","bk.now":"Şimdi yedekle","bk.dl":"İndir","bk.ok":"Yedekleme tamamlandı","bk.fail":"Yedekleme başarısız:","bk.last":"Son yedek","bk.none":"Henüz yedek yok","bk.busy":"Yedekleniyor..."
 },
 en:{
+"szg.title":"Size groups","szg.hint":"For each group: its name (e.g. 2_11) and pieces per series. A group with products in stock can't be deleted or renamed; its piece count can change.","szg.group":"Group","szg.pcs":"Pcs / series","szg.add":"Add group","szg.used":"Has products in stock; can't be deleted or renamed","szg.empty":"Add at least one group","szg.bad":"Group name {k} is invalid; write it like 2_11","szg.badN":"Pieces for {k} must be 1 or more","szg.dup":"Two groups have the same name",
 "del.btn":"Delete","del.cancelFirst":"To delete this invoice, cancel it first (cancelling returns the goods to stock), then delete it.","del.confirm":"Permanently delete invoice {n}? This can't be undone.","del.allBtn":"Delete cancelled invoices ({n})","del.allConfirm":"Permanently delete {n} cancelled invoices? This can't be undone.","del.done":"{n} invoices deleted.",
 "imp.curOne":"Invoice currency","imp.curAuto":"from the invoice","imp.disc":"Discount","imp.net":"Net after discount","imp.split":"{n} series per invoice","imp.autoSize":"Size taken from stock","imp.ocr":"Read from an image: check codes, colors and numbers before importing","imp.qtyMis":"Invoice pieces {a}, read {b}","imp.totMis":"Invoice total {a}, calculated {b}","imp.lib":"Couldn't load the reader, check the internet connection","imp.readingF":"Reading {f}… (photos take longer)","imp.addLine":"Add item","imp.del":"Delete","imp.btn":"Import old invoices","imp.title":"Import old handwritten invoices (SİPARİŞ FÖYÜ)","imp.hint":"Each file (or each PDF page) is one invoice. The app adds the invoice's goods to stock and immediately sells them on the same invoice, so current stock stays the same. Check the data before importing.","imp.pick":"Invoices: Excel, PDF or photos (you can pick several)","imp.cur":"Currency if not written on the invoice","imp.rate":"Rate: 1 {a} = ? {b}","imp.pay":"Payment status","imp.paid":"Paid in cash","imp.reading":"Reading files…","imp.bad":"Could not read the file (xlsx, pdf or image only)","imp.noLines":"No items found in the invoice","imp.dup":"Already imported","imp.cust":"Customer","imp.date":"Date","imp.country":"Country / City","imp.ship":"Shipping info","imp.code":"Code","imp.color":"Color","imp.size":"Size","imp.qty":"Qty (pcs)","imp.price":"Price","imp.cost":"Cost ({c} / pc)","imp.pickSize":"Pick size","imp.have":"Exists","imp.new":"New item","imp.total":"Total","imp.sum":"{n} invoices · {q} pcs · {t}","imp.go":"Import selected invoices","imp.none":"No invoice selected","imp.off":"Importing needs an internet connection","imp.badRate":"Enter a valid rate","imp.needDate":"Set the invoice date: {f}","imp.needSize":"Pick a size for every item: {f}","imp.needCust":"A credit invoice needs a customer name: {f}","imp.confirm":"{n} invoices will be imported and recorded as sales. Continue?","imp.busy":"Importing {a} of {b}…","imp.done":"{n} invoices imported.","imp.fail":"{n} failed:","imp.mv":"Old invoice import",
 "vc.hint":"Each currency keeps its own accounts, with no conversion between currencies","vc.usd":"Dollar","vc.try":"Turkish lira","vc.eur":"Euro","vc.stockBase":"Stock value (at cost)","x.cur":"Currency","vc.of":"{c} accounts",
@@ -660,11 +663,11 @@ const ymOf=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1);
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())};
 const DEF={name:'OZZO KIDS',legal:'Toptan Çocuk Giyim Sanayi',address:'Tel: 0.232 489 88 81  Fax: 0.232 484 60 47\nShowroom: Mimar Kemalettin Cad. No: 48 / A Çankaya / İZMİR\nDepo: Necatibey Bulvarı Peker İşhanı No: 34/101 Çankaya / İZMİR\ne-mail: ozzokids@hotmail.com  web: www.ozzokids.com',phone:'',tax:'',currency:'$',vat:0};
 /* أقسام المقاسات الثلاثة (منفصلة) */
-const SZ=['2_11','8_15','9_15','1_5','3_7','6_10'];
+let SZ=['2_11','8_15','9_15','1_5','3_7','6_10'];
 const szTag=z=>z?`<span class="pill sz">${esc(z)}</span>`:'';
 let szf=SZ[0],sels=SZ[0];
 /* البيع والمخزون بالسيري: عدد القطع في السيري لكل قسم مقاس (المخزون محفوظ بالقطعة داخلياً) */
-const SZN={'2_11':5,'8_15':8,'9_15':7,'1_5':5,'3_7':5,'6_10':5};
+let SZN={'2_11':5,'8_15':4,'9_15':6,'1_5':5,'3_7':5,'6_10':5};
 /* ألوان OZZO KIDS الثابتة */
 const COLORS=['03 BEYAZ','32 BEJ','07 PUDRA','05 PEMBE','24 GÜMÜŞ','36 MİNT YEŞİLİ','21 LİLA','15 İNDİGO','32 ZÜMRÜT YEŞİLİ','22 KIRMIZI','20 BORDO','13 LACİVERT','00 SİYAH','14 BEBE MAVİ','10 KAHVERENGİ'];
 const isPreset=n=>COLORS.includes(String(n||'').trim().toUpperCase());
@@ -782,7 +785,7 @@ async function onAuth(u){
 }
 function startListeners(){
  const lerr=e=>console.error(e);
- unsubs.push(db.doc('settings/company').onSnapshot(s=>{if(s.exists)S.settings={...DEF,...s.data()};refresh()},lerr));
+ unsubs.push(db.doc('settings/company').onSnapshot(s=>{if(s.exists)S.settings={...DEF,...s.data()};applySizes();refresh()},lerr));
  if(isAdmin()){
   db.collection('branches').get({source:'server'}).then(s=>{if(s.empty)return seed()}).catch(()=>{});
   db.doc('settings/company').get({source:'server'}).then(s=>{if(!s.exists)return db.doc('settings/company').set(DEF)}).catch(()=>{});
@@ -1125,7 +1128,7 @@ function dashView(){
  const mSales=I(S.cur).filter(i=>!i.cancelled&&isCur(i,gcur)&&new Date(i.date)>=mStart).reduce((a,i)=>a+(+i.total||0)-(+i.exchangeCredit||0),0);
  const goal=+S.settings.goal||0,gp=goal?mSales/goal:0,rem=Math.max(0,goal-mSales);
  // by size
- const SC={'2_11':'#c9971c','8_15':'#3b82f6','9_15':'#a78bfa','1_5':'#f472b6','3_7':'#2dd4bf','6_10':'#fb923c','':'#94a3b8'},bys={};
+ const SC={'10_15':'#3b82f6','2_11':'#e3a43a','6_10':'#2dd4bf','10_14':'#a78bfa','1_5':'#f472b6','':'#94a3b8'},bys={};
  inv.forEach(i=>(i.items||[]).forEach(l=>{const k=l.size||'';bys[k]=(bys[k]||0)+(+l.qty||0)}));
  const sz=Object.entries(bys).sort((a,b)=>b[1]-a[1]),tp=sz.reduce((a,x)=>a+x[1],0)||1;
  // recent
@@ -1148,8 +1151,8 @@ function dashView(){
    :`<div class="empty">${tt('d.goalNone')}${isAdmin()?`<div style="margin-top:10px"><button class="b sm" onclick="setGoal()">${tt('d.goalSet')}</button></div>`:''}</div>`}
   <div style="height:14px"></div>
   <div class="hdr"><h3>${tt('d.bySize')}</h3><span class="sub">${num(tp===1&&!sz.length?0:tp)} ${tt('d.pcs')}</span></div>
-  ${sz.length?`<div class="bar">${sz.map(([k,v])=>`<i style="width:${(v/tp*100).toFixed(1)}%;background:${SC[k]||'#94a3b8'}"></i>`).join('')}</div>
-  <div class="leg">${sz.map(([k,v])=>`<div><span class="sq" style="background:${SC[k]||'#94a3b8'}"></span><span dir="ltr">${esc(k||tt('sz.none'))}</span><span class="sub" style="margin:0">${perS(k)>1?num(toS(v,k))+' '+tt('sr.ser'):''}</span><span class="n">${num(v)} ${tt('d.pcs')}</span></div>`).join('')}</div>`:`<div class="empty">${tt('d.noSales')}</div>`}
+  ${sz.length?`<div class="bar">${sz.map(([k,v])=>`<i style="width:${(v/tp*100).toFixed(1)}%;background:${szColor(k)}"></i>`).join('')}</div>
+  <div class="leg">${sz.map(([k,v])=>`<div><span class="sq" style="background:${szColor(k)}"></span><span dir="ltr">${esc(k||tt('sz.none'))}</span><span class="sub" style="margin:0">${perS(k)>1?num(toS(v,k))+' '+tt('sr.ser'):''}</span><span class="n">${num(v)} ${tt('d.pcs')}</span></div>`).join('')}</div>`:`<div class="empty">${tt('d.noSales')}</div>`}
  </section>
  <section class="glass s4">
   <div class="hdr"><h3>${tt('d.recent')}</h3><button class="lk" onclick="go('inv')">${tt('d.all')}</button></div>
@@ -3371,6 +3374,30 @@ function bkCard(){
 }
 
 /* =====================  الإعدادات / الحساب  ===================== */
+/* ---------- مجموعات المقاسات: تتعدّل من الإعدادات ---------- */
+const SZPAL=['#c9971c','#3b82f6','#a78bfa','#f472b6','#2dd4bf','#fb923c','#22c55e','#ef4444','#0ea5e9','#eab308'];
+const SZ0=SZ.slice(),SZN0={...SZN};
+function szColor(k){const i=SZ.indexOf(k);return !k?'#94a3b8':SZPAL[(i<0?SZ.length:i)%SZPAL.length]}
+function applySizes(){const z=(S.settings||{}).sizes;if(Array.isArray(z)&&z.length){SZ=z.map(x=>String(x.k));SZN=Object.fromEntries(z.map(x=>[String(x.k),Math.max(1,parseInt(x.n)||1)]))}else{SZ=SZ0.slice();SZN={...SZN0}}}
+let szEdit=null;
+function szUsed(k){return Object.keys(S.branches||{}).some(b=>P(b).some(p=>(p.size||'')===k))}
+function szCard(){
+ if(!szEdit)szEdit=SZ.map(k=>({k,n:SZN[k]||1,orig:k}));
+ return `<div class="card" id="szcard"><h3>📏 ${tt('szg.title')}</h3><p style="font-size:13px;color:var(--mut)">${tt('szg.hint')}</p>
+ <table><tr><th>${tt('szg.group')}</th><th>${tt('szg.pcs')}</th><th></th></tr>
+ ${szEdit.map((g,i)=>`<tr><td><input dir="ltr" style="max-width:120px" value="${esc(g.k)}" placeholder="2_11" ${g.orig&&szUsed(g.orig)?'readonly title="'+esc(tt('szg.used'))+'"':''} oninput="szEdit[${i}].k=this.value.trim()"></td><td><input type="number" min="1" step="1" style="max-width:90px" value="${g.n}" oninput="szEdit[${i}].n=+this.value||0"></td><td><button class="b s sm" onclick="szDel(${i})">✕</button></td></tr>`).join('')}
+ </table><div class="act"><button class="b s" onclick="szEdit.push({k:'',n:5,orig:''});szRe()">+ ${tt('szg.add')}</button><button class="b g" onclick="szSave()">${tt('btn.save')}</button></div></div>`;
+}
+function szRe(){const c=document.getElementById('szcard');if(c)c.outerHTML=szCard()}
+function szDel(i){const g=szEdit[i];if(g.orig&&szUsed(g.orig))return alert(tt('szg.used'));szEdit.splice(i,1);szRe()}
+function szSave(){
+ const rows=szEdit.map(g=>({k:String(g.k).trim().replace(/\s+/g,'').replace(/[-\/]/g,'_'),n:parseInt(g.n)})).filter(g=>g.k);
+ if(!rows.length)return alert(tt('szg.empty'));
+ for(const g of rows){if(!/^\d+_\d+$/.test(g.k))return alert(tt('szg.bad',{k:g.k}));if(!(g.n>0))return alert(tt('szg.badN',{k:g.k}))}
+ if(new Set(rows.map(g=>g.k)).size!==rows.length)return alert(tt('szg.dup'));
+ fire(db.doc('settings/company').set({sizes:rows},{merge:true}).then(()=>{szEdit=null;alert(tt('set.saved'))}));
+}
+
 function setView(){
  const acct=`<div class="card"><h3>${tt('acct.title')}</h3><p>${esc(me.email)} ${isAdmin()?`<span class="pill">${tt('acct.admin')}</span>`:`<span class="pill">${esc(bname(me.branch))}</span>`}</p>
  <div class="act"><button class="b s" onclick="resetPw()">${tt('acct.reset')}</button><button class="b r" onclick="logout()">${tt('acct.logout')}</button></div></div>`;
@@ -3415,6 +3442,7 @@ function setView(){
   <div ${ids.length>1?'':'style="display:none"'}><label>${tt('th.branch')}</label><select id="ub">${ids.map(id=>`<option value="${id}">${esc(bname(id))}</option>`).join('')}</select></div>
   <div><label>${tt('up.role')}</label><select id="ua"><option value="1" selected>${tt('up.full')}</option><option value="0">${tt('up.staff')}</option></select></div>
   <div><button class="b g" onclick="addUser()">${tt('set.uadd')}</button></div></div></div>
+ ${szCard()}
  ${bkCard()}
  <div class="card"><h3>${tt('set.backup')}</h3>
  <div class="act"><button class="b" onclick="backup()">${tt('set.dl')}</button>

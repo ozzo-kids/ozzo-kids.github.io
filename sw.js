@@ -1,7 +1,7 @@
 // OZZO KIDS service worker
 // ملفات التطبيق: من الإنترنت أولاً (لتوصل التحديثات)، ومن النسخة المحفوظة إذا ما في إنترنت
 // مكتبة Firebase: من النسخة المحفوظة أولاً (رقم إصدارها ثابت)، حتى يفتح التطبيق بدون إنترنت
-const CACHE = 'ozzo-v1.1';
+const CACHE = 'ozzo-v1.2';
 const LIB = 'ozzo-lib-10.12.2';
 const FONTS = 'ozzo-fonts-1';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'logo.png', 'icon-192.png', 'icon-512.png'];
